@@ -1,364 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pixels Store - Tienda de juegos digitales">
-  <title>Pixels Store | Juegos digitales</title>
+  <title>Pixels Store</title>
 
   <style>
-    :root {
-      --bg: #0b0910;
-      --panel: #15111d;
-      --purple: #9333ea;
-      --purple-light: #b66aff;
-      --text: #f5f0fa;
-      --muted: #a69bad;
-      --border: #30243c;
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
       font-family: Arial, sans-serif;
-      min-height: 100vh;
+      background: #100b19;
+      color: white;
     }
 
     header {
-      background: #100c17;
-      border-bottom: 1px solid var(--border);
-      padding: 20px 6%;
+      background: #1b1029;
+      padding: 22px 8%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
+      align-items: center;
+      border-bottom: 1px solid #46236b;
     }
 
     .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: var(--purple-light);
-    }
-
-    .header-cart {
-      background: var(--purple);
-      padding: 11px 17px;
-      border-radius: 9px;
-      color: white;
+      color: #bd80ff;
+      font-size: 27px;
       font-weight: bold;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
     }
 
     .hero {
       text-align: center;
       padding: 65px 20px 45px;
-      background:
-        radial-gradient(ellipse at 50% 0%, #59218a55, transparent 65%);
-    }
-
-    .hero-label {
-      color: var(--purple-light);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(35px, 6vw, 60px);
+      font-size: 42px;
       margin-bottom: 15px;
     }
 
     .hero h1 span {
-      color: var(--purple-light);
+      color: #bd80ff;
     }
 
     .hero p {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .container {
-      max-width: 1150px;
-      margin: auto;
-      padding: 25px 20px 70px;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      margin-bottom: 25px;
-    }
-
-    .toolbar h2 {
-      font-size: 23px;
-    }
-
-    .search {
-      background: var(--panel);
-      color: white;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 13px 15px;
-      width: min(100%, 300px);
-      outline: none;
-      font-size: 14px;
-    }
-
-    .search:focus {
-      border-color: var(--purple);
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 25px;
-      align-items: start;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .product {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      overflow: hidden;
-      transition: 0.2s;
-    }
-
-    .product:hover {
-      border-color: var(--purple);
-      transform: translateY(-3px);
-    }
-
-    .cover {
-      height: 155px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      background: linear-gradient(135deg, #27143c, #6333a0);
-      padding: 15px;
-    }
-
-    .cover.blue {
-      background: linear-gradient(135deg, #171b43, #4145a3);
-    }
-
-    .cover.pink {
-      background: linear-gradient(135deg, #431c42, #a23f8c);
-    }
-
-    .cover.green {
-      background: linear-gradient(135deg, #123b35, #287e64);
-    }
-
-    .cover strong {
-      font-size: 22px;
-      letter-spacing: 1px;
-      text-shadow: 0 3px 12px #000;
-    }
-
-    .cover small {
-      margin-top: 9px;
-      color: #e5d3ff;
-      font-size: 11px;
-    }
-
-    .product-info {
-      padding: 17px;
-    }
-
-    .category {
-      font-size: 11px;
-      color: var(--purple-light);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: bold;
-    }
-
-    .product h3 {
-      margin: 9px 0;
-      font-size: 19px;
-    }
-
-    .description {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      min-height: 40px;
-    }
-
-    .size {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
-    .product-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .price {
-      font-size: 21px;
-      font-weight: bold;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      font-weight: bold;
-      font-size: 13px;
-      border-radius: 8px;
-      padding: 11px 13px;
-    }
-
-    .add {
-      background: var(--purple);
-      color: white;
-    }
-
-    .add:hover, .checkout:hover {
-      background: #7625c5;
-    }
-
-    .cart {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 20px;
-      position: sticky;
-      top: 20px;
-    }
-
-    .cart h2 {
-      margin-bottom: 18px;
-      font-size: 20px;
-    }
-
-    .empty {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-      padding: 15px 0;
-    }
-
-    .cart-item {
-      border-bottom: 1px solid var(--border);
-      padding: 13px 0;
-      font-size: 13px;
-    }
-
-    .cart-item strong {
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .cart-item-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      gap: 8px;
-    }
-
-    .remove {
-      background: transparent;
-      color: #ff7777;
-      padding: 4px;
-    }
-
-    .total {
-      display: flex;
-      justify-content: space-between;
-      padding: 18px 0;
-      font-weight: bold;
+      color: #bdb3ca;
       font-size: 17px;
     }
 
-    .checkout {
-      background: var(--purple);
-      color: white;
+    .productos {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px 20px 80px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .producto {
+      background: #21152f;
+      border: 1px solid #533078;
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 350px;
+      transition: transform 0.2s;
+    }
+
+    .producto:hover {
+      transform: translateY(-6px);
+    }
+
+    .producto img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .contenido {
+      padding: 22px;
+    }
+
+    .categoria {
+      color: #bd80ff;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .contenido h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .descripcion {
+      color: #c4bacf;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 67px;
+    }
+
+    .precio {
+      font-size: 29px;
+      font-weight: bold;
+      color: #bd80ff;
+      margin: 22px 0;
+    }
+
+    .boton {
+      display: block;
       width: 100%;
       padding: 14px;
-    }
-
-    .checkout:disabled {
-      background: #493653;
-      cursor: not-allowed;
-      opacity: 0.6;
-    }
-
-    .cart-note {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
-      margin-top: 12px;
+      border: none;
+      border-radius: 9px;
+      background: #923ee6;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
       text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
     }
 
-    .no-results {
-      color: var(--muted);
-      padding: 25px 0;
-      grid-column: 1 / -1;
+    .boton:hover {
+      background: #ad62ff;
+    }
+
+    .aviso {
+      color: #a99bb7;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 15px;
     }
 
     footer {
+      background: #1b1029;
+      border-top: 1px solid #46236b;
       text-align: center;
-      padding: 30px 20px;
-      background: #100c17;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
+      padding: 30px 15px;
+      color: #aaa0b7;
     }
 
-    footer strong {
-      color: var(--purple-light);
+    footer a {
+      color: #bd80ff;
+      text-decoration: none;
     }
 
-    @media (max-width: 800px) {
-      .layout {
-        grid-template-columns: 1fr;
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 32px;
       }
 
-      .cart {
-        position: static;
-        grid-row: 1;
-      }
-    }
-
-    @media (max-width: 500px) {
-      .products {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 45px 15px;
+      header {
+        padding: 20px;
       }
     }
   </style>
@@ -367,297 +171,61 @@
 <body>
 
   <header>
-    <div class="logo">PIXELS <span>STORE</span></div>
-    <div class="header-cart">
-      🛒 Mi pedido: <span id="cart-count">0</span>
-    </div>
+    <div class="logo">PIXELS STORE</div>
+    <a href="mailto:buscarofertones@gmail.com">Contacto</a>
   </header>
 
   <section class="hero">
-    <div class="hero-label">TU TIENDA GAMER</div>
-    <h1>JUGÁ MÁS. <span>PAGÁ MENOS.</span></h1>
-    <p>Descubrí nuestros juegos y consultá por tu próximo favorito.</p>
+    <h1>Bienvenido a <span>Pixels Store</span></h1>
+    <p>Tus juegos favoritos, en un solo lugar.</p>
   </section>
 
-  <main class="container">
+  <section class="productos">
 
-    <div class="toolbar">
-      <h2>Catálogo de juegos</h2>
-      <input
-        class="search"
-        id="search"
-        type="search"
-        placeholder="Buscar un juego..."
-        aria-label="Buscar un juego"
+    <article class="producto">
+
+      <img
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/322330/header.jpg"
+        alt="Portada de Don't Starve Together"
       >
-    </div>
 
-    <div class="layout">
+      <div class="contenido">
 
-      <section>
-        <div class="products" id="products"></div>
-      </section>
+        <div class="categoria">VIDEOJUEGOS</div>
 
-      <aside class="cart">
-        <h2>🛒 Tu pedido</h2>
+        <h2>Don't Starve Together</h2>
 
-        <div id="cart-items">
-          <p class="empty">Todavía no agregaste ningún juego.</p>
-        </div>
-
-        <div class="total">
-          <span>Total</span>
-          <span id="total">$0</span>
-        </div>
-
-        <button class="checkout" id="checkout" disabled>
-          Consultar por Gmail
-        </button>
-
-        <p class="cart-note">
-          El botón prepara un correo con tu pedido.
-          La compra se coordina manualmente.
+        <p class="descripcion">
+          Explorá un mundo extraño, conseguí recursos,
+          construí y sobreviví junto a tus amigos.
         </p>
-      </aside>
 
-    </div>
-  </main>
+        <div class="precio">$1.500 ARS</div>
+
+        <a
+          class="boton"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=buscarofertones%40gmail.com&su=Pedido%20-%20Dont%20Starve%20Together&body=Hola%2C%20quiero%20consultar%20por%20Don't%20Starve%20Together%20a%20%241.500."
+          target="_blank"
+          rel="noopener"
+        >
+          Pedir por Gmail
+        </a>
+
+        <p class="aviso">
+          La compra y la entrega se coordinan por correo electrónico.
+        </p>
+
+      </div>
+    </article>
+
+  </section>
 
   <footer>
-    <p><strong>PIXELS STORE</strong> © 2026</p>
-    <p>Juegos digitales y atención personalizada.</p>
-    <p>Los productos publicados deben contar con autorización de distribución.</p>
-    <p>Contacto: buscarofertones@gmail.com</p>
+    <p>© 2026 Pixels Store - Todos los derechos reservados.</p>
+    <p>Contacto: <a href="mailto:buscarofertones@gmail.com">
+      buscarofertones@gmail.com
+    </a></p>
   </footer>
-
-  <script>
-    // ==================================
-    // PRODUCTOS DE EJEMPLO
-    // Reemplazá estos datos por los tuyos.
-    // ==================================
-
-    const STORE_EMAIL = "buscarofertones@gmail.com";
-
-    const products = [
-      {
-        id: 1,
-        name: "Producto de ejemplo 01",
-        category: "Aventura",
-        description: "Descripción de ejemplo. Reemplazala por la del producto.",
-        size: "Tamaño a definir",
-        price: 1000,
-        color: "",
-        short: "AVENTURA"
-      },
-      {
-        id: 2,
-        name: "Producto de ejemplo 02",
-        category: "Acción",
-        description: "Descripción de ejemplo. Reemplazala por la del producto.",
-        size: "Tamaño a definir",
-        price: 1500,
-        color: "blue",
-        short: "ACCIÓN"
-      },
-      {
-        id: 3,
-        name: "Producto de ejemplo 03",
-        category: "Indie",
-        description: "Descripción de ejemplo. Reemplazala por la del producto.",
-        size: "Tamaño a definir",
-        price: 1200,
-        color: "pink",
-        short: "INDIE"
-      },
-      {
-        id: 4,
-        name: "Producto de ejemplo 04",
-        category: "Otros",
-        description: "Descripción de ejemplo. Reemplazala por la del producto.",
-        size: "Tamaño a definir",
-        price: 2000,
-        color: "green",
-        short: "GAMING"
-      }
-    ];
-
-    // ==================================
-    // FUNCIONES DE LA TIENDA
-    // ==================================
-
-    const cart = new Map();
-
-    const productsContainer = document.getElementById("products");
-    const cartItems = document.getElementById("cart-items");
-    const cartCount = document.getElementById("cart-count");
-    const totalElement = document.getElementById("total");
-    const checkoutButton = document.getElementById("checkout");
-    const searchInput = document.getElementById("search");
-
-    function money(value) {
-      return new Intl.NumberFormat("es-AR", {
-        style: "currency",
-        currency: "ARS",
-        maximumFractionDigits: 0
-      }).format(value);
-    }
-
-    function renderProducts() {
-      const query = searchInput.value.toLowerCase();
-
-      const filtered = products.filter(product =>
-        product.name.toLowerCase().includes(query) ||
-        product.category.toLowerCase().includes(query)
-      );
-
-      if (filtered.length === 0) {
-        productsContainer.innerHTML =
-          '<p class="no-results">No encontramos ese producto.</p>';
-        return;
-      }
-
-      productsContainer.innerHTML = filtered.map(product => `
-        <article class="product">
-          <div class="cover ${product.color}">
-            <strong>${product.short}</strong>
-            <small>PIXELS STORE</small>
-          </div>
-
-          <div class="product-info">
-            <span class="category">${product.category}</span>
-            <h3>${product.name}</h3>
-            <p class="description">${product.description}</p>
-            <p class="size">${product.size}</p>
-
-            <div class="product-bottom">
-              <span class="price">${money(product.price)}</span>
-              <button class="add" data-add="${product.id}">
-                Agregar +
-              </button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function renderCart() {
-      let total = 0;
-      let count = 0;
-
-      if (cart.size === 0) {
-        cartItems.innerHTML =
-          '<p class="empty">Todavía no agregaste ningún juego.</p>';
-      } else {
-        cartItems.innerHTML = Array.from(cart.values()).map(item => {
-          const subtotal = item.product.price * item.quantity;
-          total += subtotal;
-          count += item.quantity;
-
-          return `
-            <div class="cart-item">
-              <strong>${item.product.name}</strong>
-              <div class="cart-item-bottom">
-                <span>${item.quantity} x ${money(item.product.price)}</span>
-                <span>${money(subtotal)}</span>
-                <button class="remove" data-remove="${item.product.id}">
-                  Quitar
-                </button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      if (cart.size === 0) {
-        total = 0;
-        count = 0;
-      }
-
-      cartCount.textContent = count;
-      totalElement.textContent = money(total);
-      checkoutButton.disabled = cart.size === 0;
-    }
-
-    productsContainer.addEventListener("click", event => {
-      const button = event.target.closest("[data-add]");
-
-      if (!button) return;
-
-      const id = Number(button.dataset.add);
-      const product = products.find(item => item.id === id);
-
-      if (!product) return;
-
-      const current = cart.get(id);
-
-      if (current) {
-        current.quantity++;
-      } else {
-        cart.set(id, {
-          product: product,
-          quantity: 1
-        });
-      }
-
-      renderCart();
-    });
-
-    cartItems.addEventListener("click", event => {
-      const button = event.target.closest("[data-remove]");
-
-      if (!button) return;
-
-      const id = Number(button.dataset.remove);
-      cart.delete(id);
-
-      renderCart();
-    });
-
-    searchInput.addEventListener("input", renderProducts);
-
-    // ==================================
-    // ENVIAR PEDIDO POR GMAIL
-    // ==================================
-
-    checkoutButton.addEventListener("click", () => {
-      if (cart.size === 0) return;
-
-      let total = 0;
-
-      const lines = Array.from(cart.values()).map(item => {
-        const subtotal = item.product.price * item.quantity;
-        total += subtotal;
-
-        return `- ${item.product.name} x ${item.quantity}: ${money(subtotal)}`;
-      });
-
-      const body = [
-        "Hola Pixels Store, quiero consultar por este pedido:",
-        "",
-        ...lines,
-        "",
-        `TOTAL ESTIMADO: ${money(total)}`,
-        "",
-        "Mi nombre:",
-        "Mi consulta:"
-      ].join("\n");
-
-      const subject = "Consulta de compra - Pixels Store";
-
-      const gmailURL =
-        "https://mail.google.com/mail/?view=cm&fs=1" +
-        "&to=" + encodeURIComponent(STORE_EMAIL) +
-        "&su=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
-
-      window.open(gmailURL, "_blank");
-    });
-
-    // Mostrar productos y carrito al iniciar.
-    renderProducts();
-    renderCart();
-  </script>
 
 </body>
 </html>
-
